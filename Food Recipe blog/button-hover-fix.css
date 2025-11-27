@@ -1,0 +1,114 @@
+/* Make all button text black color and remove orange background */
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-outline {
+    color: #000000 !important;
+    background-color: transparent !important;
+    border: 2px solid var(--primary-color) !important;
+    padding: 10px 20px !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    border-radius: var(--radius-md) !important;
+}
+
+/* Button hover - keep black text, add light background */
+.btn:hover,
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-outline:hover {
+    background-color: rgba(255, 107, 53, 0.1) !important;
+    color: #000000 !important;
+    border-color: var(--primary-color) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+/* Dark mode - same style, no orange background */
+[data-theme="dark"] .btn,
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .btn-secondary,
+[data-theme="dark"] .btn-outline {
+    color: #000000 !important;
+    background-color: transparent !important;
+    border: 2px solid var(--primary-color) !important;
+}
+
+[data-theme="dark"] .btn:hover,
+[data-theme="dark"] .btn-primary:hover,
+[data-theme="dark"] .btn-secondary:hover,
+[data-theme="dark"] .btn-outline:hover {
+    background-color: rgba(255, 107, 53, 0.1) !important;
+    color: #000000 !important;
+    border-color: var(--primary-color) !important;
+}
+
+/* Theme toggle button - black text, no orange background */
+.theme-toggle {
+    color: #000000 !important;
+    background: transparent !important;
+}
+
+.theme-toggle:hover {
+    background-color: rgba(255, 107, 53, 0.1) !important;
+    color: #000000 !important;
+    transform: scale(1.1);
+}
+
+[data-theme="dark"] .theme-toggle {
+    color: #000000 !important;
+    background: transparent !important;
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+    background-color: rgba(255, 107, 53, 0.1) !important;
+    color: #000000 !important;
+}
+
+/* Make View Recipe buttons look exactly like Explore buttons (btn-outline style) */
+.recipe-card-body .btn-primary,
+.recipe-card .btn-primary {
+    background-color: transparent !important;
+    color: #000000 !important;
+    border: 2px solid var(--primary-color) !important;
+}
+
+.recipe-card-body .btn-primary:hover,
+.recipe-card .btn-primary:hover {
+    background-color: rgba(255, 107, 53, 0.1) !important;
+    color: #000000 !important;
+    border-color: var(--primary-color) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+[data-theme="dark"] .recipe-card-body .btn-primary,
+[data-theme="dark"] .recipe-card .btn-primary {
+    background-color: transparent !important;
+    color: #000000 !important;
+    border: 2px solid var(--primary-color) !important;
+}
+
+[data-theme="dark"] .recipe-card-body .btn-primary:hover,
+[data-theme="dark"] .recipe-card .btn-primary:hover {
+    background-color: rgba(255, 107, 53, 0.1) !important;
+    color: #000000 !important;
+    border-color: var(--primary-color) !important;
+}
+
+/* Make Search button in search-bar smaller */
+.search-bar .btn,
+.search-bar button {
+    padding: 6px 12px !important;
+    font-size: 0.75rem !important;
+    min-width: auto !important;
+    white-space: nowrap !important;
+    height: auto !important;
+    line-height: 1.2 !important;
+}
+
+.search-bar .btn:hover,
+.search-bar button:hover {
+    padding: 6px 12px !important;
+    transform: none !important;
+}

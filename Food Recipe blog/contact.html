@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Food Blog</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>">
+    <style>
+        /* Prevent both contact sections from shrinking */
+        #contactGrid {
+            grid-template-columns: auto auto !important;
+            justify-content: start !important;
+            align-items: start !important;
+        }
+        
+        /* Left section - Contact Information */
+        #contactGrid > div:first-child {
+            min-width: 350px !important;
+            max-width: 450px !important;
+            flex-shrink: 0 !important;
+        }
+        
+        /* Right section - Contact Form */
+        #contactGrid > div:last-child {
+            min-width: 400px !important;
+            max-width: 500px !important;
+            flex-shrink: 0 !important;
+        }
+        
+        @media (min-width: 1024px) {
+            #contactGrid > div:first-child {
+                min-width: 400px !important;
+                max-width: 500px !important;
+            }
+            
+            #contactGrid > div:last-child {
+                min-width: 450px !important;
+                max-width: 550px !important;
+            }
+        }
+        
+        @media (min-width: 1280px) {
+            #contactGrid > div:first-child {
+                min-width: 450px !important;
+                max-width: 550px !important;
+            }
+            
+            #contactGrid > div:last-child {
+                min-width: 500px !important;
+                max-width: 600px !important;
+            }
+        }
+        
+        /* Allow container to extend if needed */
+        #contactGrid .container,
+        .section .container {
+            max-width: 100% !important;
+            overflow-x: visible !important;
+        }
+        
+        #contactForm {
+            min-width: 100% !important;
+            width: 100% !important;
+        }
+        
+        #contactForm .form-control {
+            min-width: 100% !important;
+            width: 100% !important;
+            box-sizing: border-box;
+        }
+        
+        /* Contact info cards - display in row and center aligned */
+        #contactGrid .grid-3 {
+            grid-template-columns: repeat(3, 1fr) !important;
+            display: grid !important;
+            justify-content: center !important;
+            align-items: stretch !important;
+            gap: var(--spacing-md) !important;
+            width: 100% !important;
+            margin: var(--spacing-md) auto 0 auto !important;
+        }
+        
+        /* Center align Contact Information heading */
+        #contactGrid .card-body > div:first-of-type h3 {
+            text-align: center !important;
+        }
+        
+        /* Center align Office Hours section */
+        #contactGrid .card-body > div:last-of-type {
+            text-align: center !important;
+        }
+        
+        #contactGrid .card-body > div:last-of-type h3 {
+            text-align: center !important;
+        }
+        
+        @media (max-width: 768px) {
+            #contactGrid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            #contactGrid > div:first-child,
+            #contactGrid > div:last-child {
+                min-width: 100% !important;
+                max-width: 100% !important;
+            }
+        }
+        
+        /* Modern Card Design for Contact Page */
+        #contactGrid .card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.98) 100%);
+            border: 2px solid rgba(255, 107, 53, 0.2);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        #contactGrid .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        }
+        
+        #contactGrid .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(255, 107, 53, 0.15), 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-color: rgba(255, 107, 53, 0.4);
+        }
+        
+        #contactGrid .card-body {
+            padding: 2.5rem !important;
+            background: transparent;
+        }
+        
+        #contactGrid .card-body h3 {
+            color: var(--text-dark);
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+        
+        #contactGrid .card-body h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 2px;
+        }
+        
+        #contactGrid .card-body p {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Contact Info Cards Inside */
+        #contactGrid .grid-3 .card {
+            background: rgba(255, 107, 53, 0.05);
+            border: 1px solid rgba(255, 107, 53, 0.15);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        #contactGrid .grid-3 .card:hover {
+            background: rgba(255, 107, 53, 0.1);
+            border-color: rgba(255, 107, 53, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        /* Dark Mode Support */
+        [data-theme="dark"] #contactGrid .card {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.98) 100%);
+            border-color: rgba(255, 107, 53, 0.3);
+        }
+        
+        [data-theme="dark"] #contactGrid .card:hover {
+            border-color: rgba(255, 107, 53, 0.5);
+        }
+        
+        [data-theme="dark"] #contactGrid .grid-3 .card {
+            background: rgba(255, 107, 53, 0.08);
+            border-color: rgba(255, 107, 53, 0.2);
+        }
+        
+        [data-theme="dark"] #contactGrid .grid-3 .card:hover {
+            background: rgba(255, 107, 53, 0.15);
+        }
+        
+        /* Responsive: Stack cards on mobile, keep row on larger screens */
+        @media (max-width: 768px) {
+            #contactGrid .grid-3 {
+                grid-template-columns: 1fr !important;
+                max-width: 400px !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            #contactGrid .grid-3 {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+        }
+        
+        /* Desktop Dropdown Styles */
+        @media (min-width: 1025px) {
+            .dropdown {
+                position: relative;
+            }
+            
+            .dropdown-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background-color: var(--card-bg);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                border-radius: 8px;
+                padding: var(--spacing-xs) 0;
+                min-width: 180px;
+                z-index: 1000;
+                margin-top: var(--spacing-xs);
+            }
+            
+            .dropdown:hover .dropdown-menu {
+                display: block;
+            }
+            
+            .dropdown-menu li {
+                width: 100%;
+            }
+            
+            .dropdown-menu li a {
+                display: block;
+                padding: var(--spacing-sm) var(--spacing-md);
+                white-space: nowrap;
+            }
+            
+            .dropdown-menu li a:hover {
+                background-color: rgba(255, 107, 53, 0.1);
+            }
+        }
+        
+        /* Mobile Menu Dropdown Styles */
+        @media (max-width: 1024px) {
+            .mobile-menu-toggle {
+                display: block !important;
+            }
+            
+            /* Override responsive.css - Force 50% width sidebar */
+            body .nav-menu,
+            #navMenu.nav-menu,
+            nav .nav-menu {
+                display: none !important;
+                position: fixed !important;
+                top: 0 !important; /* reset */
+                margin-top: 70px !important; /* same as header height */
+                right: 0 !important;
+                left: auto !important;
+                background-color: var(--card-bg) !important;
+                box-shadow: -4px 0 12px rgba(0, 0, 0, 0.15) !important;
+                border-radius: 8px 0 0 8px !important;
+                padding: var(--spacing-md) 0 !important;
+                flex-direction: column !important;
+                width: 50vw !important;
+                max-width: 50vw !important;
+                min-width: 280px !important;
+                z-index: 1000 !important;
+                height: calc(100vh - 70px) !important;
+                overflow-y: auto !important;
+                transform: translateX(100%) !important;
+                transition: transform 0.3s ease !important;
+                box-sizing: border-box !important;
+                flex-wrap: nowrap !important;
+            }
+            
+            body .nav-menu.active,
+            #navMenu.nav-menu.active,
+            nav .nav-menu.active {
+                display: flex !important;
+                transform: translateX(0) !important;
+            }
+            
+            /* Menu overlay for closing */
+            .menu-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: rgba(0, 0, 0, 0.2);
+                z-index: 999;
+            }
+            
+            .menu-overlay.active {
+                display: block;
+            }
+            
+            .nav-menu li {
+                width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+            
+            .nav-menu li a {
+                display: block;
+                padding: var(--spacing-sm) var(--spacing-md);
+                width: 100%;
+                text-align: left;
+                position: relative;
+                color: var(--text-dark);
+            }
+            
+            /* Active menu item - orange underline */
+            .nav-menu li a.active {
+                color: var(--primary-color);
+            }
+            
+            .nav-menu li a.active::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: var(--spacing-md);
+                right: var(--spacing-md);
+                height: 2px;
+                background-color: var(--primary-color);
+            }
+            
+            /* Fix: dropdown opens INSIDE the right menu panel */
+            .dropdown-menu {
+                display: none;
+                position: relative !important;  /* <— important */
+                left: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                padding-left: 20px !important; /* indent under parent */
+                margin-top: 0 !important;
+                width: 100% !important; /* full width inside panel */
+            }
+            
+            [data-theme="dark"] .dropdown-menu {
+                background-color: transparent;
+            }
+            
+            .dropdown.active .dropdown-menu {
+                display: block !important;
+            }
+            
+            /* Dropdown parent link styling */
+            .dropdown > a {
+                color: var(--text-dark);
+            }
+            
+            .dropdown.active > a {
+                color: var(--primary-color);
+            }
+            
+            .dropdown.active > a::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: var(--spacing-md);
+                right: var(--spacing-md);
+                height: 2px;
+                background-color: var(--primary-color);
+            }
+            
+            /* Make dropdown links align perfectly inside menu */
+            .dropdown-menu li {
+                width: 100%;
+            }
+            
+            .dropdown-menu li a {
+                padding: 8px 20px !important;
+                font-size: 0.9rem !important;
+                display: block;
+                width: 100%;
+            }
+            
+            /* Prevent dropdown link from navigating on mobile */
+            .dropdown > a {
+                cursor: pointer;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+    
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <span>🍳</span>
+                <span>Food Blog</span>
+            </a>
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li class="dropdown">
+                    <a href="index.html">Home ▼</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index2.html">Home 2</a></li>
+                    </ul>
+                </li>
+                <li><a href="recipes.html">Recipes</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="login.html" class="btn btn-primary">Login</a></li>
+                <li><a href="register.html" class="btn btn-outline">Register</a></li>
+                <li><button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Dark Mode">🌙</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="section">
+        <div class="container">
+            <h1 class="text-center">Contact Us</h1>
+            <h2>We'd love to hear from you</h2>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-2" style="gap: var(--spacing-xl); align-items: start;" id="contactGrid">
+                <div style="min-width: 350px; flex-shrink: 0;">
+                    <div class="card" style="min-width: 100%;">
+                        <div class="card-body" style="padding: var(--spacing-lg); min-width: 100%;">
+                            <h3>Get in Touch</h3>
+                            <p>Have a question, suggestion, or just want to say hello? We're here to help!</p>
+                            
+                            <div style="margin-top: var(--spacing-lg);">
+                                <h3 style="text-align: center;">Contact Information</h3>
+                                <div class="grid grid-3" style="margin-top: var(--spacing-md);">
+                                    <div class="card">
+                                        <div class="card-body" style="text-align: center; padding: var(--spacing-md);">
+                                            <h4 style="margin-bottom: var(--spacing-sm); color: var(--text-dark);">📧 Email</h4>
+                                            <p style="margin: 0;"><a href="mailto:info@foodrecipeblog.com" style="color: var(--primary-color); text-decoration: none;">info@foodrecipeblog.com</a></p>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body" style="text-align: center; padding: var(--spacing-md);">
+                                            <h4 style="margin-bottom: var(--spacing-sm); color: var(--text-dark);">📞 Phone</h4>
+                                            <p style="margin: 0;"><a href="tel:+1234567890" style="color: var(--primary-color); text-decoration: none;">+1 (234) 567-890</a></p>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body" style="text-align: center; padding: var(--spacing-md);">
+                                            <h4 style="margin-bottom: var(--spacing-sm); color: var(--text-dark);">📍 Address</h4>
+                                            <p style="margin: 0;"><a href="https://maps.google.com" target="_blank" style="color: var(--primary-color); text-decoration: none;">123 Recipe Street<br>Food City, FC 12345</a></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: var(--spacing-lg); text-align: center;">
+                                <h3 style="text-align: center;">Office Hours</h3>
+                                <p style="text-align: center;">Monday - Friday: 9:00 AM - 6:00 PM<br>
+                                Saturday: 10:00 AM - 4:00 PM<br>
+                                Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="min-width: 400px; flex-shrink: 0;">
+                    <div class="card" style="min-width: 100%;">
+                        <div class="card-body" style="padding: var(--spacing-lg); min-width: 100%;">
+                            <h3>Send us a Message</h3>
+                            <form id="contactForm" style="width: 100%; min-width: 100%;">
+                                <div class="form-group">
+                                    <label for="name">Name *</label>
+                                    <input type="text" id="name" name="name" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email *</label>
+                                    <input type="email" id="email" name="email" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="+1 (234) 567-890">
+                                </div>
+                                <div class="form-group">
+                                    <label for="category">Category</label>
+                                    <select id="category" name="category" class="form-control">
+                                        <option value="">Select a category</option>
+                                        <option value="general">General Inquiry</option>
+                                        <option value="recipe">Recipe Request</option>
+                                        <option value="feedback">Feedback</option>
+                                        <option value="partnership">Partnership</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="subject">Subject *</label>
+                                    <input type="text" id="subject" name="subject" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="message">Message *</label>
+                                    <textarea id="message" name="message" class="form-control" rows="8" style="min-height: 150px;" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Send Message</button>
+                            </form>
+                            <div id="formMessage" style="margin-top: var(--spacing-md); display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="index.html" class="logo" style="color: var(--white); margin-bottom: var(--spacing-md); display: inline-flex;">
+                        <span>🍳</span>
+                        <span>Food Blog</span>
+                    </a>
+                    <h3>About Us</h3>
+                    <p>Your go-to destination for delicious recipes, cooking tips, and culinary inspiration from around the world.</p>
+                    <div class="social-icons">
+                        <a href="https://facebook.com" target="_blank" class="social-icon" style="background-color: #1877F2;">f</a>
+                        <a href="https://instagram.com" target="_blank" class="social-icon" style="background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);">📷</a>
+                        <a href="https://twitter.com" target="_blank" class="social-icon" style="background-color: #1DA1F2;">🐦</a>
+                        <a href="https://youtube.com" target="_blank" class="social-icon" style="background-color: #FF0000;">▶</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="recipes.html">Recipes</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Email: <a href="mailto:info@foodrecipeblog.com">info@foodrecipeblog.com</a></p>
+                    <p>Phone: <a href="tel:+1234567890">+1 (234) 567-890</a></p>
+                    <p>Address: 123 Recipe Street, Food City, FC 12345</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Food Blog. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()" title="Back to Top">↑</button>
+
+    <script>
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const menuOverlay = document.getElementById('menuOverlay');
+            const isActive = navMenu.classList.toggle('active');
+            
+            // Show/hide overlay
+            if (menuOverlay) {
+                if (isActive) {
+                    menuOverlay.classList.add('active');
+                } else {
+                    menuOverlay.classList.remove('active');
+                }
+            }
+        }
+        
+        // Dropdown Toggle for Mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropdowns = document.querySelectorAll('.dropdown');
+            
+            dropdowns.forEach(dropdown => {
+                const dropdownLink = dropdown.querySelector('a');
+                
+                if (dropdownLink) {
+                    dropdownLink.addEventListener('click', function(e) {
+                        if (window.innerWidth <= 1024) {
+                            e.preventDefault();
+                            e.stopPropagation();
+
+                            // Close others
+                            dropdowns.forEach(other => {
+                                if (other !== dropdown) other.classList.remove('active');
+                            });
+
+                            // Open inside right panel
+                            dropdown.classList.toggle('active');
+                        }
+                    });
+                }
+            });
+            
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth <= 1024) {
+                    if (!e.target.closest('.dropdown')) {
+                        dropdowns.forEach(dropdown => {
+                            dropdown.classList.remove('active');
+                        });
+                    }
+                    
+                    // Close menu when clicking outside (but not on overlay, as overlay has its own handler)
+                    const navMenu = document.getElementById('navMenu');
+                    const menuOverlay = document.getElementById('menuOverlay');
+                    if (navMenu && navMenu.classList.contains('active')) {
+                        if (!e.target.closest('.nav-menu') && !e.target.closest('.mobile-menu-toggle') && !e.target.closest('.menu-overlay')) {
+                            navMenu.classList.remove('active');
+                            if (menuOverlay) {
+                                menuOverlay.classList.remove('active');
+                            }
+                        }
+                    }
+                }
+            });
+        });
+
+        // Back to Top
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Show/hide back to top button
+        window.addEventListener('scroll', function() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                backToTop.style.display = 'block';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+
+        // Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formMessage = document.getElementById('formMessage');
+            formMessage.style.display = 'block';
+            formMessage.style.color = 'var(--success-color)';
+            formMessage.textContent = 'Thank you! Your message has been sent successfully.';
+            this.reset();
+            
+            setTimeout(function() {
+                formMessage.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
+

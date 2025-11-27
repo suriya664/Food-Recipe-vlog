@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Food Blog</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="button-hover-fix.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>">
+    <style>
+        header {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Section -->
+    <section class="section" style="min-height: calc(100vh - 200px); display: flex; align-items: center;">
+    <div class="container">
+        <div style="max-width: 500px; margin: 0 auto;">
+            <div class="card">
+                <div class="card-body" style="text-align: center; display: flex; flex-direction: column; align-items: center;">
+                    <div style="text-align: center; margin-bottom: var(--spacing-lg); display: flex; justify-content: center; align-items: center;">
+                        <a href="index.html" class="logo" style="justify-content: center; text-decoration: none; display: inline-flex;">
+                            <span>🍳</span>
+                            <span>Food Blog</span>
+                        </a>
+                    </div>
+                    <h1 class="text-center" style="text-align: center; width: 100%;">Login</h1>
+                    <h2 style="text-align: center; margin-bottom: var(--spacing-lg); width: 100%;">Welcome back!</h2>
+                        <form id="loginForm" style="width: 100%; max-width: 100%;">
+                            <div class="form-group" style="text-align: center;">
+                                <label for="email" style="text-align: left; display: block; width: 100%;">Email Address *</label>
+                                <input type="email" id="email" name="email" class="form-control" required style="text-align: center;">
+                            </div>
+                            <div class="form-group" style="text-align: center;">
+                                <label for="password" style="text-align: left; display: block; width: 100%;">Password *</label>
+                                <input type="password" id="password" name="password" class="form-control" required style="text-align: center;">
+                            </div>
+                            <div class="form-group" style="display: flex; justify-content: center; align-items: center; gap: var(--spacing-md); flex-wrap: wrap;">
+                                <label style="margin: 0; text-align: center;">
+                                    <input type="checkbox" name="remember"> Remember me
+                                </label>
+                                <a href="#" style="color: var(--primary-color); text-align: center;">Forgot password?</a>
+                            </div>
+                            <button type="submit" class="btn btn-outline" style="width: 100%;">Login</button>
+                        </form>
+                        <div id="loginMessage" style="margin-top: var(--spacing-md); display: none; text-align: center; width: 100%;"></div>
+                        <p style="text-align: center; margin-top: var(--spacing-md); width: 100%;">
+                            
+                        </p>
+                        <div style="text-align: center; margin-top: var(--spacing-lg); padding-top: var(--spacing-md); border-top: 1px solid var(--border-color); display: flex; justify-content: center; align-items: center; width: 100%;">
+                            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Dark Mode" style="margin: 0;">🌙</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+
+    <script>
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+        }
+
+        // Load saved theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeIcon(savedTheme);
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const loginMessage = document.getElementById('loginMessage');
+            loginMessage.style.display = 'block';
+            loginMessage.style.padding = 'var(--spacing-sm)';
+            loginMessage.style.borderRadius = 'var(--radius-md)';
+            loginMessage.style.backgroundColor = 'var(--success-color)';
+            loginMessage.style.color = 'var(--white)';
+            loginMessage.style.textAlign = 'center';
+            loginMessage.style.width = '100%';
+            loginMessage.textContent = 'Login successful! Redirecting...';
+            setTimeout(() => {
+                window.location.href = 'profile.html';
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
+

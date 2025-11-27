@@ -1,0 +1,25 @@
+
+/* Fix button hover text color - make all white text black on hover */
+.btn-primary:hover {
+    color: #000000 !important;
+}
+
+.btn-secondary:hover {
+    color: #000000 !important;
+}
+
+.btn-outline:hover {
+    color: #000000 !important;
+}
+
+.theme-toggle:hover {
+    color: #000000 !important;
+}
+
+[data-theme="dark"] .btn-outline:hover {
+    color: #000000 !important;
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+    color: #000000 !important;
+}
